@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="track" content="" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#faecd2" />
+    <title>塗鴉飛車｜畫出你的雲霄飛車</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./round.woff2" />
+    <script type="module" crossorigin src="./assets/index-DXGhUq-W.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-8ZRq0KAu.css">
+  </head>
+  <body>
+    <main>
+      <canvas id="world" aria-label="書桌上的立體雲霄飛車，拖曳旋轉，滾輪或雙指縮放"></canvas>
+      <header>
+        <div class="logo editor" role="img" aria-label="塗鴉飛車"></div>
+        <nav class="hud" hidden>
+          <button id="exit" title="返回設計" aria-label="返回設計">
+            <i data-icon="ArrowLeft"></i><span>返回設計</span>
+          </button>
+          <button id="pause" title="暫停" aria-label="暫停"><i data-icon="Pause"></i></button>
+        </nav>
+        <nav>
+          <button id="reset" hidden class="editor" title="重設視角" aria-label="重設視角">
+            <i data-icon="Scan"></i>
+          </button>
+          <button class="editor" id="library" title="我的作品" aria-label="我的作品">
+            <i data-icon="FolderOpen"></i><span>我的作品</span>
+          </button>
+          <button id="sound" title="關閉音效" aria-label="關閉音效"><i data-icon="Volume2"></i></button>
+          <button id="fullscreen" title="全螢幕" aria-label="全螢幕"><i data-icon="Maximize"></i></button>
+          <button id="help" class="editor" title="玩法說明" aria-label="玩法說明">
+            <i data-icon="CircleHelp"></i>
+          </button>
+        </nav>
+      </header>
+      <section id="pad" class="editor paper" aria-label="軌道設計">
+        <div id="spiral" aria-hidden="true"></div>
+        <div class="sketch">
+          <div class="tools">
+            <h1><img src="./pencil.svg" alt="" draggable="false" /><span>畫出你的軌道</span></h1>
+            <div class="tools-group">
+              <button id="undo" disabled title="復原 (Ctrl + Z)" aria-label="復原">
+                <i data-icon="Undo2"></i><span>復原</span>
+              </button>
+              <button id="clear" title="清空" aria-label="清空">
+                <i data-icon="Eraser"></i><span>清空</span>
+              </button>
+              <button id="random" title="隨機生成" aria-label="隨機生成">
+                <i data-icon="Dices"></i><span>隨機</span>
+              </button>
+            </div>
+          </div>
+          <canvas id="draw" aria-label="從左到右畫一條線來設計軌道"></canvas>
+        </div>
+        <aside>
+          <div class="tools-group">
+            <button id="save"><i data-icon="Save"></i>儲存</button>
+            <button id="share"><i data-icon="Share2"></i>分享</button>
+          </div>
+          <button id="ride" class="primary"><i data-icon="Play"></i>坐第一排</button>
+        </aside>
+      </section>
+      <section id="cockpit" class="hud" hidden>
+        <div class="meters">
+          <div><i data-icon="Gauge"></i><b id="speed">0</b><small>km/h</small></div>
+          <div><i data-icon="Orbit"></i><b id="force">1.0</b><small>G</small></div>
+        </div>
+        <div class="distance">
+          <div><div id="progress"></div></div>
+          <i data-icon="Flag"></i>
+        </div>
+        <div id="views">
+          <button aria-pressed="true"><i data-icon="Eye"></i>第一人稱</button>
+          <button><i data-icon="Video"></i>第三人稱</button>
+          <button><i data-icon="Move3d"></i>自由視角</button>
+        </div>
+      </section>
+      <button id="resume" hidden><i data-icon="Play"></i>繼續搭乘</button>
+      <div id="toast" role="status"></div>
+      <dialog id="modal" class="paper" aria-labelledby="title"></dialog>
+      <div id="loading">
+        <div class="logo" role="img" aria-label="塗鴉飛車"></div>
+        <div></div>
+        <p>正在組裝軌道…</p>
+      </div>
+    </main>
+  </body>
+</html>
